@@ -78,4 +78,4 @@ python ex_Pol.py
 
 If you use this code, please cite:
 
-[arXiv:2603.22575](https://doi.org/10.48550/arXiv.2603.22575)
+[npj Computational Materials (2026)](https://doi.org/10.1038/s41524-026-02389-z)
