@@ -276,7 +276,7 @@ def Est_cross_LO(x, h, yFr_e, yFr_h, w):
 
         total_energ += local_energ
 
-    return 1.0 * total_energ
+    return 2.0 * total_energ
 
 #E-Ph Effective Hamiltonian for TO Mode
 @numba.jit(nopython=True)
@@ -443,7 +443,7 @@ def Est_cross_TO_0(x, h, yFr_e, yFr_h, w):
         
         total_energ += local_energ
     
-    return 1.0 * total_energ
+    return 2.0 * total_energ
 
 
 #E-Ph Effective Hamiltonian for Acoustic Mode
@@ -619,7 +619,7 @@ def Est_cross_AC(x, h, yAc_e, yAc_h, s):
         
             total_energ += local_energ
     
-        return 1.0 *yAc_e*yAc_h* total_energ
+        return 2.0 *yAc_e*yAc_h* total_energ
 
     elif(s==sTA1):
     # Parallel loop over first particle index
@@ -655,7 +655,7 @@ def Est_cross_AC(x, h, yAc_e, yAc_h, s):
 
             total_energ += local_energ
 
-        return 1.0 *yAc_e*yAc_h* total_energ
+        return 2.0 *yAc_e*yAc_h* total_energ
 
     elif(s==sTA2):
     # Parallel loop over first particle index
@@ -691,7 +691,7 @@ def Est_cross_AC(x, h, yAc_e, yAc_h, s):
 
             total_energ += local_energ
 
-        return 1.0 *yAc_e*yAc_h* total_energ
+        return 2.0 *yAc_e*yAc_h* total_energ
 
 
 
@@ -977,7 +977,7 @@ def MetropolisB_optimized(x, x_N, N, T, mass, nn, j, h,
                                    C(x[ind, 0], x[ind, 1], x[ind, 2],
                                      h[ind, 0], h[ind, 1], h[ind, 2]))
     
-    EN = C_diff + 2 * (PEf + 0.5*PEf_cross - PEi - 0.5*PEi_cross)
+    EN = C_diff + 2 * (PEf + PEf_cross - PEi - PEi_cross)
     
     return EN
 
